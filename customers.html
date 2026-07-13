@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customers — Karyana Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="customers" class="bg-white text-slate-800">
+  <div class="app-shell flex min-h-screen">
+    <aside id="app-sidebar" class="w-64 shrink-0 bg-slate-50 border-r border-slate-200"></aside>
+    <div class="flex-1 flex flex-col">
+      <header id="app-topbar" class="bg-white border-b border-slate-200 sticky top-0 z-10"></header>
+      <main class="p-6 space-y-4">
+
+        <div class="flex items-center justify-between gap-4">
+          <input id="search" type="text" placeholder="Search by name, phone or address…" class="input max-w-sm">
+          <div class="flex gap-2">
+            <button id="btn-export" class="btn btn-secondary">Export CSV</button>
+            <button id="btn-add" class="btn btn-primary">+ Add Customer</button>
+          </div>
+        </div>
+
+        <div class="card overflow-hidden">
+          <table class="w-full data-table">
+            <thead>
+              <tr><th>Name</th><th>Phone</th><th>Address</th><th>Type</th><th class="text-right">Actions</th></tr>
+            </thead>
+            <tbody id="customer-rows"></tbody>
+          </table>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+  <script src="js/customers.js"></script>
+</body>
+</html>

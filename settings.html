@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings — Karyana Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="settings" class="bg-white text-slate-800">
+  <div class="app-shell flex min-h-screen">
+    <aside id="app-sidebar" class="w-64 shrink-0 bg-slate-50 border-r border-slate-200"></aside>
+    <div class="flex-1 flex flex-col">
+      <header id="app-topbar" class="bg-white border-b border-slate-200 sticky top-0 z-10"></header>
+      <main class="p-6 grid grid-cols-2 gap-6 items-start">
+
+        <!-- Store settings -->
+        <div class="card p-6">
+          <h2 class="font-semibold text-slate-700 mb-4">Store Settings</h2>
+          <form id="settings-form" class="space-y-4">
+            <div><label class="label">Store Name</label>
+              <input class="input" name="storeName"></div>
+            <div><label class="label">Phone</label>
+              <input class="input" name="phone"></div>
+            <div><label class="label">Address</label>
+              <input class="input" name="address"></div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label class="label">Currency Symbol</label>
+                <input class="input" name="currency"></div>
+              <div><label class="label">Low Stock Threshold</label>
+                <input class="input" name="lowStockThreshold" type="number" min="0"></div>
+            </div>
+            <div><label class="label">Invoice Footer Note</label>
+              <input class="input" name="invoiceNote"></div>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </form>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Backup / restore -->
+          <div class="card p-6">
+            <h2 class="font-semibold text-slate-700 mb-2">Backup &amp; Restore</h2>
+            <p class="text-sm text-slate-500 mb-4">
+              All data lives in your browser's LocalStorage. Download a backup file regularly, and restore it on any machine.
+            </p>
+            <div class="flex gap-2">
+              <button id="btn-backup" class="btn btn-secondary">Download Backup (JSON)</button>
+              <button id="btn-restore" class="btn btn-secondary">Restore Backup</button>
+              <input id="file-restore" type="file" accept=".json" class="hidden">
+            </div>
+          </div>
+
+          <!-- Sample data -->
+          <div class="card p-6">
+            <h2 class="font-semibold text-slate-700 mb-2">Sample Data</h2>
+            <p class="text-sm text-slate-500 mb-4">
+              Load demo products and customers to explore the prototype quickly.
+            </p>
+            <button id="btn-sample" class="btn btn-secondary">Load Sample Data</button>
+          </div>
+
+          <!-- Danger zone -->
+          <div class="card p-6 border-red-200">
+            <h2 class="font-semibold text-red-600 mb-2">Danger Zone</h2>
+            <p class="text-sm text-slate-500 mb-4">
+              Permanently delete all products, customers, prices, stock history, and invoices.
+            </p>
+            <button id="btn-reset" class="btn btn-danger">Clear All Data</button>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
